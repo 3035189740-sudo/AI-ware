@@ -4,17 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bdf798ff-8e29-42ad-8066-ed4d5b9a5e60" name="更改" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/ AI ware.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/LangGraph工作流图.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/PRD.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/architecture.drawio" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+    <list default="true" id="bdf798ff-8e29-42ad-8066-ed4d5b9a5e60" name="更改" comment="feat: initialize Smart Warehouse AI Agent project">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -66,8 +57,17 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1782456755361</updated>
-      <workItem from="1782456756423" duration="3076000" />
+      <workItem from="1782456756423" duration="3783000" />
     </task>
+    <task id="LOCAL-00001" summary="feat: initialize Smart Warehouse AI Agent project">
+      <option name="closed" value="true" />
+      <created>1782461011314</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1782461011314</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -93,10 +93,20 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="CUSTOM_BOOLEAN_PROPERTIES">
+                <map>
+                  <entry key="Show.Git.Branches" value="true" />
+                </map>
+              </option>
+            </State>
           </value>
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="feat: initialize Smart Warehouse AI Agent project" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: initialize Smart Warehouse AI Agent project" />
   </component>
 </project>
