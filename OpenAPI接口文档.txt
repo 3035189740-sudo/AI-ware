@@ -1,0 +1,97 @@
+1. 智能问答
+POST /api/chat
+
+请求：
+
+{
+  "message": "A商品库存还有多少？"
+}
+
+响应：
+
+{
+  "answer": "当前库存320件。"
+}
+2. 查询库存
+GET /api/inventory/{product_id}
+
+响应：
+
+{
+  "product_id": 1,
+  "product_name": "A商品",
+  "quantity": 320,
+  "safe_stock": 200
+}
+3. 补货建议
+POST /api/purchase/recommend
+
+请求：
+
+{
+  "product_id": 1
+}
+
+响应：
+
+{
+  "current_stock": 120,
+  "predict_sales": 300,
+  "recommend": 200
+}
+4. 上传知识库
+POST /api/rag/upload
+
+Form：
+
+file: warehouse.pdf
+
+响应：
+
+{
+  "status": "success"
+}
+5. RAG问答
+POST /api/rag/chat
+
+请求：
+
+{
+  "question": "危险品应该如何存放？"
+}
+6. 报表生成
+GET /api/report/daily
+
+返回：
+
+{
+  "inbound": 500,
+  "outbound": 450,
+  "warning": 3
+}
+Pydantic模型
+class ChatRequest(BaseModel):
+    message: str
+
+class ChatResponse(BaseModel):
+    answer: str
+
+class PurchaseRequest(BaseModel):
+    product_id: int
+FastAPI示例
+from fastapi import FastAPI
+
+app = FastAPI(
+    title="Smart Warehouse AI Agent",
+    version="1.0.0"
+)
+
+@app.post("/api/chat")
+def chat():
+    pass
+
+启动后：
+
+http://localhost:8000/docs
+
+自动生成Swagger。

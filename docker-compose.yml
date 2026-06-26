@@ -1,0 +1,50 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: warehouse-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: warehouse
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./docker/mysql:/var/lib/mysql
+
+  redis:
+    image: redis:7
+    container_name: warehouse-redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  milvus:
+    image: milvusdb/milvus:v2.5.0
+    container_name: warehouse-milvus
+    command: ["milvus", "run", "standalone"]
+    ports:
+      - "19530:19530"
+      - "9091:9091"
+
+  minio:
+    image: minio/minio
+    container_name: warehouse-minio
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data
+    ports:
+      - "9000:9000"
+
+  backend:
+    build: .
+    container_name: warehouse-agent
+    restart: always
+    depends_on:
+      - mysql
+      - redis
+      - milvus
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example

@@ -1,0 +1,64 @@
+# Smart Warehouse AI Agent Architecture
+
+```text
+┌─────────────────────┐
+│      User Layer     │
+│ Web / App / Admin   │
+└──────────┬──────────┘
+           │
+┌──────────▼──────────┐
+│     API Gateway     │
+│      FastAPI        │
+└──────────┬──────────┘
+           │
+┌──────────▼──────────┐
+│    Agent Manager    │
+└──────────┬──────────┘
+           │
+ ┌─────────┼─────────┐
+ │         │         │
+ ▼         ▼         ▼
+Inventory Purchase Knowledge
+ Agent     Agent      Agent
+ │         │         │
+ └────┬────┴────┬────┘
+      │         │
+┌─────▼────┐ ┌──▼──────┐
+│ Tool API │ │   RAG   │
+└─────┬────┘ └──┬──────┘
+      │         │
+ ┌────▼────┐ ┌──▼──────┐
+ │ MySQL   │ │ Milvus  │
+ └────┬────┘ └──┬──────┘
+      │         │
+ ┌────▼─────────▼──────┐
+ │ ERP / WMS / Redis   │
+ └─────────────────────┘
+```
+
+技术架构：
+
+Frontend：
+
+* Vue3
+
+Backend：
+
+* FastAPI
+
+AI：
+
+* LangGraph
+* DeepSeek
+
+Database：
+
+* MySQL
+* Redis
+* Milvus
+
+Deployment：
+
+* Docker
+* Nginx
+* Linux

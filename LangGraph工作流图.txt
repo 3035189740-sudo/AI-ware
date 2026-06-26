@@ -1,0 +1,33 @@
+# LangGraph Workflow
+
+```text
+                START
+                  │
+                  ▼
+         User Input Node
+                  │
+                  ▼
+        Intent Recognition
+                  │
+        ┌─────────┼─────────┐
+        │         │         │
+        ▼         ▼         ▼
+ Inventory  Purchase   Knowledge
+   Agent      Agent      Agent
+        │         │         │
+        ▼         ▼         ▼
+ Tool Call  Tool Call  RAG Search
+        │         │         │
+        └────┬────┴────┬────┘
+             ▼
+      LLM Reasoning
+             │
+             ▼
+      Response Node
+             │
+             ▼
+          Memory
+             │
+             ▼
+            END
+```

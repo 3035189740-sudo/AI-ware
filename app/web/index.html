@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Warehouse AI Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">AI</span>
+        <div>
+          <strong>Smart Warehouse</strong>
+          <span>Agent Console</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard" title="库存看板">⌂<span>库存看板</span></button>
+        <button class="nav-item" data-view="operations" title="库存操作">⇄<span>库存操作</span></button>
+        <button class="nav-item" data-view="assistant" title="智能问答">◐<span>智能问答</span></button>
+        <button class="nav-item" data-view="purchase" title="补货建议">＋<span>补货建议</span></button>
+        <button class="nav-item" data-view="knowledge" title="知识库">◇<span>知识库</span></button>
+      </nav>
+    </aside>
+
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>仓储 AI 工作台</h1>
+          <p id="serviceStatus">服务连接中</p>
+        </div>
+        <button id="refreshBtn" class="icon-button" title="刷新数据">↻</button>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <div class="metrics">
+          <article>
+            <span>今日入库</span>
+            <strong id="metricInbound">--</strong>
+          </article>
+          <article>
+            <span>今日出库</span>
+            <strong id="metricOutbound">--</strong>
+          </article>
+          <article>
+            <span>库存预警</span>
+            <strong id="metricWarning">--</strong>
+          </article>
+          <article>
+            <span>周转率</span>
+            <strong id="metricTurnover">--</strong>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel inventory-panel">
+            <div class="panel-head">
+              <h2>库存清单</h2>
+              <span id="inventoryCount">0 项</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>商品</th>
+                    <th>SKU</th>
+                    <th>库存</th>
+                    <th>安全库存</th>
+                    <th>库位</th>
+                    <th>状态</th>
+                  </tr>
+                </thead>
+                <tbody id="inventoryRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>预警与建议</h2>
+              <span id="suggestionCount">0 条</span>
+            </div>
+            <div id="suggestionList" class="stack-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="assistant" class="view">
+        <section class="panel tall">
+          <div class="panel-head">
+            <h2>智能问答</h2>
+            <span id="chatIntent">Ready</span>
+          </div>
+          <div id="chatLog" class="chat-log"></div>
+          <form id="chatForm" class="composer">
+            <input id="chatInput" placeholder="例如：哪些商品低于安全库存？" autocomplete="off" />
+            <button type="submit">发送</button>
+          </form>
+        </section>
+      </section>
+
+      <section id="operations" class="view">
+        <section class="panel narrow">
+          <div class="panel-head">
+            <h2>库存操作</h2>
+            <span id="operationStatus">Ready</span>
+          </div>
+          <form id="operationForm" class="operation-form">
+            <label>
+              操作类型
+              <select id="operationType">
+                <option value="inbound">入库</option>
+                <option value="outbound">出库</option>
+                <option value="adjust">调整为</option>
+              </select>
+            </label>
+            <label>
+              商品 ID
+              <input id="operationProductId" type="number" min="1" value="1" />
+            </label>
+            <label>
+              数量
+              <input id="operationCount" type="number" min="0" value="10" />
+            </label>
+            <label class="wide">
+              备注
+              <input id="operationNote" placeholder="可选" />
+            </label>
+            <button type="submit">提交操作</button>
+          </form>
+          <div id="operationResult" class="result-box"></div>
+        </section>
+      </section>
+
+      <section id="purchase" class="view">
+        <section class="panel narrow">
+          <div class="panel-head">
+            <h2>补货建议</h2>
+            <span id="purchaseStatus">Ready</span>
+          </div>
+          <form id="purchaseForm" class="form-grid">
+            <label>
+              商品 ID
+              <input id="purchaseProductId" type="number" min="1" value="2" />
+            </label>
+            <button type="submit">计算建议</button>
+          </form>
+          <div id="purchaseResult" class="result-box"></div>
+        </section>
+      </section>
+
+      <section id="knowledge" class="view">
+        <section class="panel tall">
+          <div class="panel-head">
+            <h2>知识库问答</h2>
+            <span id="ragStatus">Ready</span>
+          </div>
+          <form id="ragForm" class="composer">
+            <input id="ragInput" placeholder="例如：危险品应该如何存放？" autocomplete="off" />
+            <button type="submit">检索</button>
+          </form>
+          <div id="ragResult" class="result-box"></div>
+          <form id="uploadForm" class="upload-line">
+            <input id="knowledgeFile" type="file" accept=".txt,.md,.csv,.json" />
+            <button type="submit">上传知识</button>
+          </form>
+          <p id="uploadStatus" class="muted"></p>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+smart-warehouse-agent
+│
+├── app
+│   ├── api
+│   │   ├── chat.py
+│   │   ├── inventory.py
+│   │   ├── purchase.py
+│   │
+│   ├── agents
+│   │   ├── inventory_agent.py
+│   │   ├── purchase_agent.py
+│   │   ├── rag_agent.py
+│   │
+│   ├── graph
+│   │   └── workflow.py
+│   │
+│   ├── rag
+│   │   ├── embedding.py
+│   │   ├── retriever.py
+│   │
+│   ├── tools
+│   │   ├── inventory_tool.py
+│   │   ├── purchase_tool.py
+│   │
+│   └── main.py
+│
+├── docs
+│
+├── tests
+│
+├── docker-compose.yml
+│
+├── requirements.txt
+│
+└── README.md
